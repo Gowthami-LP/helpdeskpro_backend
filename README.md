@@ -58,3 +58,29 @@ Admin Bearer token.
 Notifications are currently stored in MongoDB with a `PENDING` status; a
 delivery worker must process them. Audit records are append-only through the
 API and are generated for ticket and user-management actions.
+
+## Run with Docker Compose
+
+Create a local `.env` from `.env.example` and replace the JWT secret with a
+secure generated value. The `.env` file is ignored by Git and excluded from
+the Docker build context.
+
+```powershell
+docker compose up --build
+```
+
+The API is available at `http://localhost:8000` and its documentation at
+`http://localhost:8000/docs`. MongoDB is reachable by the API on the private
+Compose network at `mongodb:27017` and is not published to a host port. To open
+a Mongo shell, run `docker compose exec mongodb mongosh`. Stop the services
+with `docker compose down`; the MongoDB volume is retained.
+
+## GitHub Actions CI/CD
+
+The workflow in `.github/workflows/ci-cd.yml` runs tests, Ruff, Bandit,
+`pip-audit`, and a Docker build on branch pushes and pull requests targeting
+`master`.
+Pushes to `master` and version tags beginning with `v` also publish the image
+to GitHub Container Registry (`ghcr.io`). This publishes the container image;
+deploying it to a running host requires a separate deployment target and
+credentials.

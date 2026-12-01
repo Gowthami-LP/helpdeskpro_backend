@@ -2,13 +2,17 @@
 # Python cache
 __pycache__/
 *.py[cod]
+.ruff_cache/
 
 # Virtual environment
 .venv/
 venv/
+env/
 
 # Environment secrets
 .env
+.env.*
+!.env.example
 
 # Test cache
 .pytest_cache/
@@ -19,6 +23,7 @@ htmlcov/
 
 # IDE
 .vscode/
+.idea/
 
 # OS files
 .DS_Store
